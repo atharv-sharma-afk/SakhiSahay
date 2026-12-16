@@ -156,6 +156,27 @@ cd ../frontend && pnpm typecheck && pnpm build
 ```
 
 <details>
+<summary><b>Windows (PowerShell) setup</b></summary>
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+
+Copy-Item ..\.env.example .env
+python -m app.knowledge.ingest --offline
+uvicorn app.main:app --reload --port 8000
+
+# Tests
+.\.venv\Scripts\python.exe -m pytest -q
+cd ..\frontend; pnpm typecheck; pnpm build
+```
+
+</details>
+
+<details>
 <summary><b>Evaluation commands</b></summary>
 
 ```bash
@@ -239,7 +260,7 @@ docs/
 - **Not production-hardened** and not compliant with any health-data regulation.
 
 More detail: [full project details](docs/project-details.md), [architecture](docs/architecture.md), [MCP setup](docs/mcp.md),
-[related work](docs/related-work.md), [evaluation reports](docs/evaluation/).
+[related work](docs/related-work.md), [roadmap](docs/roadmap.md), [demo script](docs/demo-script.md), [evaluation reports](docs/evaluation/).
 
 ## Datasets and attribution
 
@@ -252,6 +273,15 @@ More detail: [full project details](docs/project-details.md), [architecture](doc
 - **Method:** Li K, Urteaga I, Shea A, Vitzthum VJ, Wiggins CH, Elhadad N, [*A generative, predictive model for menstrual cycle lengths that accounts for potential self-tracking artifacts in mobile health data*](https://arxiv.org/abs/2102.12439) (2021).
 
 SakhiSahay is not affiliated with or endorsed by any of these organisations.
+
+## Contributing
+
+Contributions are welcome! To contribute:
+
+1. Fork this repository and clone your fork.
+2. Create a feature branch from `main` (e.g. `git checkout -b docs/improve-readme`).
+3. Make your changes and verify tests pass (`pytest` for `backend/`, `pnpm typecheck && pnpm build` for `frontend/`).
+4. Commit with your GitHub-linked email and open a Pull Request against `main`.
 
 ---
 
