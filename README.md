@@ -386,7 +386,7 @@ B.Tech — Computer Science & Engineering, Data Science
 
 University of Petroleum and Energy Studies (UPES)
 
-GitHub: [YOUR_GITHUB_USERNAME](https://github.com/YOUR_GITHUB_USERNAME)
+GitHub: [atharv-sharma-afk](https://github.com/atharv-sharma-afk)
 
 ---
 
